@@ -98,4 +98,24 @@ router.patch("/:id", async(req, res) =>{
 
 });
 
+//Add Category column
+router.post('/alter/add-category', async (req, res) => {
+  try {
+    await db.query('ALTER TABLE product ADD COLUMN Category VARCHAR(100)');
+    res.status(200).json({ message: 'Category column added successfully.' });
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
+//Remove Category column
+router.delete('/alter/remove-category', async (req, res) => {
+  try {
+    await db.query('ALTER TABLE product DROP COLUMN Category');
+    res.status(200).json({ message: 'Category column removed successfully.' });
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
 module.exports = router;
