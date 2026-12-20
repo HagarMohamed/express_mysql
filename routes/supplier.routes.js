@@ -98,6 +98,14 @@ router.patch("/:id", async(req, res) =>{
 
 });
 
-module.exports = router;
+//Change ContactNumber to VARCHAR(15)
+router.patch('/alter/contact-number', async (req, res) => {
+  try {
+    await db.query('ALTER TABLE suppliers MODIFY COLUMN ContactNumber VARCHAR(15)');
+    res.status(200).json({ message: 'ContactNumber changed to VARCHAR(15) successfully.' });
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+});
 
 module.exports = router;
