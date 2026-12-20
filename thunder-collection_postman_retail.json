@@ -1,6 +1,6 @@
 {
     "info": {
-        "_postman_id": "914bec16-edf5-4b84-8fac-ff18f2cc28cf",
+        "_postman_id": "329761e5-bf3b-4f21-8a8a-bc94495a2962",
         "name": "retail",
         "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
         "description": ""
@@ -243,6 +243,85 @@
                         }
                     },
                     "raw": "{\n\n  \"supplier_name\": \"mmmm\",\n  \"phone_number\": \"0104565678\"\n}"
+                }
+            }
+        },
+        {
+            "name": "addSale",
+            "request": {
+                "method": "POST",
+                "url": {
+                    "raw": "http://localhost:3000/sales",
+                    "path": [
+                        "sales"
+                    ],
+                    "protocol": "http",
+                    "host": [
+                        "localhost"
+                    ],
+                    "port": "3000"
+                },
+                "body": {
+                    "mode": "raw",
+                    "options": {
+                        "raw": {
+                            "language": "json"
+                        }
+                    },
+                    "raw": "{\n\n  \"quentity_sold\": \"10\",\n  \"sold_date\": \"2026-12-21\",\n  \"product_id\": 3\n}"
+                }
+            }
+        },
+        {
+            "name": "getAllSales",
+            "request": {
+                "method": "GET",
+                "url": {
+                    "raw": "http://localhost:3000/sales",
+                    "path": [
+                        "sales"
+                    ],
+                    "protocol": "http",
+                    "host": [
+                        "localhost"
+                    ],
+                    "port": "3000"
+                },
+                "body": {
+                    "mode": "raw",
+                    "options": {
+                        "raw": {
+                            "language": "json"
+                        }
+                    },
+                    "raw": "{\n\n  \"quentity_sold\": \"10\",\n  \"sold_date\": \"2026-12-21\",\n  \"product_id\": 3\n}"
+                }
+            }
+        },
+        {
+            "name": "getSaleById",
+            "request": {
+                "method": "GET",
+                "url": {
+                    "raw": "http://localhost:3000/sales/3",
+                    "path": [
+                        "sales",
+                        "3"
+                    ],
+                    "protocol": "http",
+                    "host": [
+                        "localhost"
+                    ],
+                    "port": "3000"
+                },
+                "body": {
+                    "mode": "raw",
+                    "options": {
+                        "raw": {
+                            "language": "json"
+                        }
+                    },
+                    "raw": "{\n\n  \"quentity_sold\": \"10\",\n  \"sold_date\": \"2026-12-21\",\n  \"product_id\": 3\n}"
                 }
             }
         }
