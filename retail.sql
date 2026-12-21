@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Dec 21, 2026 at 12:31 AM
+-- Generation Time: Dec 21, 2026 at 12:58 AM
 -- Server version: 10.11.19-MariaDB
 -- PHP Version: 8.3.37
 
@@ -40,7 +40,13 @@ CREATE TABLE `product` (
 --
 
 INSERT INTO `product` (`ProductID`, `ProductName`, `Price`, `StockQuantity`, `SupplierID`) VALUES
-(3, 'oven', 1500, 10, 1);
+(3, 'oven', 1500, 10, 1),
+(4, 'Milk', 15, 50, 4),
+(5, 'Bread', 10, 30, 4),
+(6, 'Eggs', 20, 40, 4),
+(7, 'Milk', 15, 50, 5),
+(8, 'Bread', 10, 30, 5),
+(9, 'Eggs', 20, 40, 5);
 
 -- --------------------------------------------------------
 
@@ -61,7 +67,8 @@ CREATE TABLE `sales` (
 
 INSERT INTO `sales` (`SaleID`, `ProductID`, `QuantitySold`, `SaleDate`) VALUES
 (2, 3, 10, '0000-00-00'),
-(3, 3, 10, '2026-12-21');
+(3, 3, 10, '2026-12-21'),
+(4, 7, 2, '2026-12-21');
 
 -- --------------------------------------------------------
 
@@ -82,7 +89,9 @@ CREATE TABLE `suppliers` (
 INSERT INTO `suppliers` (`SupplierID`, `SupplierName`, `ContactNumber`) VALUES
 (1, 'appleee', '0102345678'),
 (2, 'aaa', '01123445'),
-(3, 'mmmm', '0104565678');
+(3, 'mmmm', '0104565678'),
+(4, 'FreshFoods', '01001234567'),
+(5, 'FreshFoods', '01001234567');
 
 --
 -- Indexes for dumped tables
@@ -116,19 +125,19 @@ ALTER TABLE `suppliers`
 -- AUTO_INCREMENT for table `product`
 --
 ALTER TABLE `product`
-  MODIFY `ProductID` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
+  MODIFY `ProductID` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=10;
 
 --
 -- AUTO_INCREMENT for table `sales`
 --
 ALTER TABLE `sales`
-  MODIFY `SaleID` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
+  MODIFY `SaleID` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
 
 --
 -- AUTO_INCREMENT for table `suppliers`
 --
 ALTER TABLE `suppliers`
-  MODIFY `SupplierID` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
+  MODIFY `SupplierID` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
 
 --
 -- Constraints for dumped tables

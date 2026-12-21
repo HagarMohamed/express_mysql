@@ -1,6 +1,6 @@
 {
     "info": {
-        "_postman_id": "329761e5-bf3b-4f21-8a8a-bc94495a2962",
+        "_postman_id": "77ee0b6a-3d3e-4a01-b369-5062c58e27fe",
         "name": "retail",
         "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
         "description": ""
@@ -322,6 +322,23 @@
                         }
                     },
                     "raw": "{\n\n  \"quentity_sold\": \"10\",\n  \"sold_date\": \"2026-12-21\",\n  \"product_id\": 3\n}"
+                }
+            }
+        },
+        {
+            "name": "http://localhost:3000/init-data",
+            "request": {
+                "method": "POST",
+                "url": {
+                    "raw": "http://localhost:3000/init-data",
+                    "path": [
+                        "init-data"
+                    ],
+                    "protocol": "http",
+                    "host": [
+                        "localhost"
+                    ],
+                    "port": "3000"
                 }
             }
         }
