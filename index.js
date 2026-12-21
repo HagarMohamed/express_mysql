@@ -10,6 +10,7 @@ app.use(express.json());
 const productRoutes = require('./routes/product.routes');
 const supplierRoutes = require('./routes/supplier.routes');
 const salesRoutes = require('./routes/sales.routes');
+const reportRoutes = require('./routes/report.routes')
 
 // Test DB connection on startup
 db.getConnection()
@@ -25,6 +26,7 @@ db.getConnection()
   app.use('/product', productRoutes);
   app.use('/supplier', supplierRoutes);
   app.use('/sales', salesRoutes);
+  app.use('/report', reportRoutes);
 
 
 
