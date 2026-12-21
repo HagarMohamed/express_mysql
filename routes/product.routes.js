@@ -118,4 +118,41 @@ router.delete('/alter/remove-category', async (req, res) => {
   }
 });
 
+//Edit in product
+router.patch('/product/update-bread-price', async (req, res) => {
+  try {
+    const [result] = await db.query(
+      'UPDATE product SET Price = ? WHERE ProductName = ?',
+      [25.00, 'Bread']
+    );
+
+    if (result.affectedRows === 0) {
+      return res.status(404).json({ message: 'Product "Bread" not found.' });
+    }
+
+    res.status(200).json({ message: 'Price of Bread updated to 25.00 successfully.' });
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
+//delete from product
+router.delete('/product/delete-eggs', async (req, res) => {
+  try {
+    const [result] = await db.query(
+      'DELETE FROM product WHERE ProductName = ?',
+      ['Eggs']
+    );
+
+    if (result.affectedRows === 0) {
+      return res.status(404).json({ message: 'Product "Eggs" not found.' });
+    }
+
+    res.status(200).json({ message: 'Product "Eggs" deleted successfully.' });
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
+
 module.exports = router;
